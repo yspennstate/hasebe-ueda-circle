@@ -1,0 +1,687 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,longtable,geometry,tikz,graphicx}
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}\newcommand{\D}{\mathbb D}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\emergencystretch=2em
+\DeclareMathOperator{\artanh}{artanh}\DeclareMathOperator{\re}{Re}\DeclareMathOperator{\im}{Im}
+\title{Free multiplicative convolution preserves symmetric unimodality on the unit circle}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the free multiplicative convolution of two symmetric unimodal probability measures on the unit circle is
+symmetric and unimodal, as conjectured by Hasebe and Ueda, and that free convolution powers of exponent at least one preserve
+the same class. The proof rests on an inequality for the moment transform which is the circle version of an inequality used on
+the real line in an unrefereed preprint.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification:} 46L54, 60E05.\\
+\textbf{Keywords:} free multiplicative convolution, unimodality, unit circle, subordination.
+
+\section{Introduction}\label{sec:statement}
+We prove that free multiplicative convolution preserves symmetric unimodality on the unit circle.
+
+\phantomsection\label{def:circle}Let $\D$ be the open unit disc in $\C$ and $\T$ its boundary. A probability measure $\mu$ on $\T$ is \emph{symmetric} if it is invariant under complex conjugation. It is symmetric and
+\emph{unimodal with mode $1$} if, apart from a possible atom at $1$, it has a density with respect to normalised Haar measure
+which is a function of\phantomsection\label{def:angle} $\theta\in[-\pi,\pi]$, even, and non-increasing on $(0,\pi)$. The modes of a unimodal law form an arc;
+if the law is symmetric this arc is invariant under conjugation, so it contains $1$ or $-1$.
+
+\begin{theorem}\label{thm:main}
+Let $\mu$ and $\nu$ be symmetric unimodal probability measures on $\T$. Then $\mu\boxtimes\nu$ is symmetric and unimodal.
+\end{theorem}
+In words, the symmetric unimodal laws on the circle are closed under free multiplication of unitary variables.
+Figure~\ref{fig:products} shows three products.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_free_products.pdf}
+\caption{Densities with respect to $d\theta/2\pi$ of $\mu\boxtimes\nu$ (solid), of the product of independent variables with the same
+laws (dashed) and of $\mu$ (dotted). In the third panel $\mu$ is the law of Figure~\ref{fig:arcs}. The free product is computed from
+the subordination functions of \eqref{eq:sub} at $|z|=1-10^{-6}$.}
+\label{fig:products}
+\end{figure}
+
+This is Conjecture 5.2 of Hasebe and Ueda \cite{HU}. Symmetry of $\mu\boxtimes\nu$ is Corollary 3.3 there. Write\phantomsection\label{def:delta} $\delta_x$ for the unit mass at $x$, such as $\delta_{-1}$ at $-1$. If $\mu$ has mode $-1$ then\phantomsection\label{def:muprime} $\mu=\delta_{-1}\boxtimes\mu'$ with $\mu'$ of
+mode $1$, and $\delta_{-1}$ acts by a rotation, so we assume that all modes are $1$. If one factor is Haar measure, so is the
+product. We therefore let\phantomsection\label{def:U} $\mathcal U$ be the set of symmetric unimodal laws with mode $1$ other than Haar measure.
+
+\begin{corollary}\label{cor:additive}
+If $\mu$ and $\nu$ are symmetric unimodal probability measures on $\R$, then $\mu\boxplus\nu$ is symmetric and unimodal.
+\end{corollary}
+On $\R$, symmetric means symmetric about $0$.
+
+\emph{Earlier results.} For the classical multiplicative convolution on $\T$, that is, for the product of independent random
+variables, preservation of symmetric unimodality is \cite[Theorem~5.1]{HU}. For the free convolution, Hasebe and Ueda proved
+Theorem~\ref{thm:main} when one factor is a Poisson kernel, where the free and classical convolutions agree (the remark after \cite[Conjecture~5.2]{HU}), and when one
+factor is a free normal law \cite[Theorem~5.10]{HU}; unimodality of the free normal laws themselves is due to Zhong
+\cite[Corollary~3.13]{Zh}. Symmetry cannot be dropped for one of the two factors: by \cite[Theorem~1.1(4)]{HU}, for every
+small time the free normal law convolved with a suitable unimodal law is not unimodal. (Which single laws keep \emph{every}
+unimodal law unimodal is a different question; on the line, according to the preprint \cite{Sh}, only point masses do.) On the real line, whether the free
+additive convolution of symmetric unimodal laws is unimodal was asked in the problem list \cite[Section~0.5]{AIM} and stated
+as \cite[Conjecture~3.5]{HU2}; the case of a semicircular factor is \cite[Theorem~3.6]{HU2}. Hasebe and Sakuma proved that all
+free convolution powers of a symmetric freely infinitely divisible law are unimodal if and only if its free L\'evy measure is
+unimodal \cite[Theorem~4.1]{HS}. Free L\'evy measures add under $\boxplus$, so it follows at once from their theorem that the
+symmetric freely infinitely divisible laws with all free powers unimodal are closed under $\boxplus$. A proof of the general case is
+proposed in the unrefereed preprint \cite[Theorem~1]{Anon}, and the unrefereed preprint \cite{Fe} uses \cite{Anon} to treat
+real free additive convolution powers. On the positive half-line, Hasebe, Ueda and Wang \cite{HUW} proved that free positive
+multiplicative Brownian motion preserves multiplicatively symmetric log-unimodality, while the class of such laws is not
+closed under free multiplicative convolution \cite{Sh2}.
+
+Corollary~\ref{cor:additive} is \cite[Conjecture~3.5]{HU2}. The argument of \cite{Anon} rests on the inequality
+\begin{equation}\label{eq:line}
+\im\frac1{G'(z)}+2\,\im z\,\re\frac1{G(z)}\le0,\qquad \re z>0,\ \im z>0,
+\end{equation}
+where $G(z)=\int_\R\frac{d\mu(x)}{z-x}$ is the Cauchy transform of a law $\mu$ on $\R$ that is symmetric about $0$ and unimodal; \cite[Proposition~1]{Anon} proves it for finite mixtures of
+centred uniform laws, and the general case follows by weak limits. Section 6 of \cite{Anon} combines it with subordination. Theorem~\ref{thm:H} below is the version of \eqref{eq:line} for the circle, and
+its use in the proof of Theorem~\ref{thm:main} follows the same pattern. The preprint does not treat the circle.
+
+The new statements are Theorem~\ref{thm:main} for general factors and, for non-integer exponents, the unimodality of free
+convolution powers (Corollary~\ref{cor:powers}); Corollary~\ref{cor:additive} is included to show how the circle and the line
+are related.
+
+\emph{Idea of the proof.} The transform of a free convolution is obtained by subordination, and the function $J$ of
+Theorem~\ref{thm:H} is built so that it adds up under this operation. It therefore suffices to show that $J\ge0$ for one law in
+the class. This is done by continuation in the exponent $p\ge1$ of a free power of that law: the level sets of the factor
+$\lambda$ in $J$ are the boundaries of the domains which produce the powers, and a first failure of the inequality would be a
+boundary zero of $J$ with a wrong sign of the normal derivative. An inequality obtained by convex duality
+(Proposition~\ref{prop:boundary}) excludes this. Section~\ref{sec:transforms} sets up the transforms,
+Sections~\ref{sec:boundary} and~\ref{sec:flow} prove Theorem~\ref{thm:H}, Section~\ref{sec:additive} deduces
+Corollary~\ref{cor:additive}, and Section~\ref{sec:open} lists open problems.
+Figure~\ref{fig:map} shows how the statements depend on each other.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,text width=3.6cm,minimum height=1.05cm}]
+\node[box] (dual) at (0,0) {Proposition~\ref{prop:dual}\\inequality at one point, one arc law};
+\node[box] (bdry) at (5.3,0) {Proposition~\ref{prop:boundary}\\the same for a mixture};
+\node[box] (claim) at (10.6,0) {\eqref{eq:claim}\\normal derivative at a boundary zero of $J_p$};
+\node[box] (H) at (10.6,-2.2) {Theorem~\ref{thm:H}\\{}$J\ge0$, by continuation in $p$};
+\node[box] (main) at (5.3,-2.2) {Theorem~\ref{thm:main}\\{}$J$ adds up under subordination};
+\node[box] (add) at (0,-2.2) {Corollary~\ref{cor:additive}\\the line, by small arcs};
+\node[box] (pow) at (10.6,-4.0) {Corollary~\ref{cor:powers}\\free powers};
+\draw[->] (dual) -- (bdry);
+\draw[->] (bdry) -- (claim);
+\draw[->] (claim) -- (H);
+\draw[->] (H) -- (main);
+\draw[->] (main) -- (add);
+\draw[->] (H) -- (pow);
+\end{tikzpicture}
+\caption{The order of the argument. Lemma~\ref{lem:crit}, which reads unimodality from the sign of $\im S$, is used throughout.}
+\label{fig:map}
+\end{figure}
+
+\section{Transforms and arcs}\label{sec:transforms}
+For $z\in\D$ put
+\begin{equation}\label{eq:psi}
+\psi(z)=\psi_\mu(z)=\int_\T\frac{z\xi}{1-z\xi}\,d\mu(\xi),\qquad \eta=\frac{\psi}{1+\psi},\qquad S(z)=z\psi'(z).
+\end{equation}
+Then $\re\psi>-\tfrac12$, $|\eta(z)|\le|z|$, and the density of $\mu$ is the boundary value of $1+2\re\psi$.
+Let\phantomsection\label{def:Dplus} $\D^+=\{z\in\D:\im z>0\}$.
+
+For $0<a\le\pi$ let\phantomsection\label{def:arc} $\mu_a$ be the uniform law on the arc $\{e^{i\theta}:|\theta|\le a\}$, and let $\mu_0=\delta_1$. Every
+symmetric unimodal law with mode $1$ is a mixture
+\begin{equation}\label{eq:mix}
+\mu=\int_{[0,\pi]}\mu_a\,dm(a)
+\end{equation}
+with $m$ a probability measure; if $\mu$ has a $C^1$ density\phantomsection\label{def:f} $f(\theta)$ then
+$dm(a)=-\frac a\pi f'(a)\,da$ on $(0,\pi)$ and $m(\{\pi\})=f(\pi)$; Figure~\ref{fig:arcs} shows an example with three arcs.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.25cm]
+\draw[thick] (-3.1416,0.3)--(-1.5708,0.3)--(-1.5708,1.1)--(-0.7854,1.1)--(-0.7854,2.3)--(0.7854,2.3)--(0.7854,1.1)--(1.5708,1.1)--(1.5708,0.3)--(3.1416,0.3);
+\draw[dashed] (-1.5708,0.3)--(1.5708,0.3);
+\draw[dashed] (-0.7854,1.1)--(0.7854,1.1);
+\node at (0,1.7) {\small$0.3\,\mu_{\pi/4}$};
+\node at (0,0.7) {\small$0.4\,\mu_{\pi/2}$};
+\node[above] at (2.45,0.3) {\small$0.3\,\mu_\pi$};
+\draw[->] (-3.4,0)--(3.45,0) node[right] {$\theta$};
+\draw[->] (-3.1416,0)--(-3.1416,2.6);
+\draw (-3.1416,0)--(-3.1416,-0.08) node[below] {\small $-\pi$};
+\draw (-1.5708,0)--(-1.5708,-0.08) node[below] {\small $-\pi/2$};
+\draw (-0.7854,0)--(-0.7854,-0.08) node[below] {\small $-\pi/4$};
+\draw (0,0)--(0,-0.08) node[below] {\small $0$};
+\draw (0.7854,0)--(0.7854,-0.08) node[below] {\small $\pi/4$};
+\draw (1.5708,0)--(1.5708,-0.08) node[below] {\small $\pi/2$};
+\draw (3.1416,0)--(3.1416,-0.08) node[below] {\small $\pi$};
+\foreach \h in {0.3,1.1,2.3}
+  \draw (-3.1416,\h)--(-3.22,\h) node[left] {\small$\h$};
+\end{tikzpicture}
+\caption{The density, with respect to $d\theta/2\pi$, of $\mu=0.3\,\mu_{\pi/4}+0.4\,\mu_{\pi/2}+0.3\,\mu_\pi$. Each block is the
+contribution of one uniform arc law. Formula~\eqref{eq:mix} writes every symmetric unimodal law with mode $1$ as such a mixture.}
+\label{fig:arcs}
+\end{figure}
+Direct integration gives, with $c_a=\frac{\sin a}{a}$, $c_0=1$,
+\begin{equation}\label{eq:S}
+S_{\mu_a}(z)=\frac{c_a}{z+z^{-1}-2\cos a},\qquad S(z)=\int\frac{c_a}{z+z^{-1}-2\cos a}\,dm(a).
+\end{equation}
+
+\begin{lemma}\label{lem:crit}
+If $\mu\in\mathcal U$ then $\im S>0$ and $\im\psi>0$ on $\D^+$, $S>0$ and $\psi>0$ on $(0,1)$, $S<0$ and $\psi<0$ on $(-1,0)$, and
+$\eta(z)\neq0$ for $z\in\D\setminus\{0\}$. The first moment is $\int c_a\,dm>0$. Conversely, a symmetric law with
+$\im S\ge0$ on $\D^+$ is unimodal with mode $1$.
+\end{lemma}
+\begin{proof}
+On $\D^+$ we have $\im(z+z^{-1})<0$, so \eqref{eq:S} gives $\im S>0$. For\phantomsection\label{def:realx} $0<x<1$ we have $x+x^{-1}>2$ and for $-1<x<0$ we have
+$x+x^{-1}<-2$, which gives the signs of $S$; hence $\psi'>0$ on $(-1,1)\setminus\{0\}$ and $\psi(0)=0$ gives the signs of $\psi$. In
+\phantomsection\label{def:polar}polar coordinates $r\,\partial_r\psi(re^{i\theta})=S$ and $\partial_\theta\psi(re^{i\theta})=iS$. Since $\psi(0)=0$, the first
+identity gives $\im\psi(re^{i\theta})=\int_0^r\im S(se^{i\theta})\,\frac{ds}{s}$, which is positive on $\D^+$. Thus $\psi$, and with it $\eta$, vanishes only at $0$.
+The first moment of $\mu_a$ is $c_a$. For the converse, $\partial_\theta\re\psi(re^{i\theta})=-\im S\le0$ for $0<\theta<\pi$,
+so the laws with density $1+2\re\psi(re^{i\theta})$ are unimodal with mode $1$, and they converge weakly to $\mu$ as $r\to1$.
+\end{proof}
+Figure~\ref{fig:radial} shows these densities for the law of Figure~\ref{fig:arcs}.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_radial_smoothing.pdf}
+\caption{The densities $1+2\re\psi(re^{i\theta})$ for $r=0.5$, $0.8$, $0.95$ and $0.99$, with $\mu$ the law of Figure~\ref{fig:arcs} (dotted). Each is
+non-increasing on $(0,\pi)$, as in the last step of the proof of Lemma~\ref{lem:crit}.}
+\label{fig:radial}
+\end{figure}
+
+For $z\in\D\setminus\{0\}$ and $\mu\in\mathcal U$ define
+\begin{equation}\label{eq:J}
+\lambda(z)=\frac{\log|z|}{\log|\eta(z)|}\in(0,1],\qquad
+J(z)=\lambda(z)\,\im\frac{1}{\psi(1+\psi)}-\im\frac1{S(z)} .
+\end{equation}
+The function $J$ is the object of the paper. The main step is the following inequality.
+
+\begin{theorem}\label{thm:H}
+If $\mu\in\mathcal U$ then $J\ge0$ on $\D^+$.
+\end{theorem}
+Figure~\ref{fig:sign} shows the sign of $J$ for one law in $\mathcal U$ and for one symmetric law outside it.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_J_sign.pdf}
+\caption{The sign of $J$ on $\D^+$. The colour is $J$ divided by $\lambda\,|\im\frac1{\psi(1+\psi)}|+|\im\frac1S|$, a number in $[-1,1]$. Left: the
+law of Figure~\ref{fig:arcs}. Right: the formulas \eqref{eq:J} applied to $\frac12(\delta_{e^{i}}+\delta_{e^{-i}})$, which is symmetric but
+not unimodal; $J$ changes sign across the black curve.}
+\label{fig:sign}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:H}]
+Let $\mu,\nu\in\mathcal U$ and\phantomsection\label{def:rholaw} $\rho=\mu\boxtimes\nu$. Both first moments are positive, so there are analytic $\omega_1,\omega_2:\D\to\D$ with
+$\omega_j(0)=0$ and
+\begin{equation}\label{eq:sub}
+\eta_\rho(z)=\eta_\mu(\omega_1(z))=\eta_\nu(\omega_2(z)),\qquad \omega_1(z)\omega_2(z)=z\,\eta_\rho(z)
+\end{equation}
+(see \cite[Theorem~2.2]{BBH}; the subordination goes back to \cite{Bi}, see also \cite{BB}). If $\eta_\rho$ vanished at some\phantomsection\label{def:zone} $z_1\ne0$, then by Lemma~\ref{lem:crit} $\omega_1(z_1)=\omega_2(z_1)=0$, and since $\eta_\mu,\eta_\nu$ have simple
+zeros at $0$, the orders of $\omega_1$, $\omega_2$ and $\eta_\rho$ at $z_1$ would be the same number\phantomsection\label{def:order} $k\geq 1$, while \eqref{eq:sub} gives $2k=k$. So $\eta_\rho\ne0$ off $0$.
+If $z\in\D^+$ and $\omega_1(z)$ is real, then $\eta_\rho(z)$ is real, so by Lemma~\ref{lem:crit} $\omega_2(z)$ is real, and \eqref{eq:sub} makes $z$ real, a
+contradiction. The same holds with the indices exchanged. As $\omega_1'(0)$ and $\omega_2'(0)$ are the first moments of $\nu$ and $\mu$, which are positive, $\omega_1$ and
+$\omega_2$ map $\D^+$ into $\D^+$.
+
+Write $\psi=\psi_\rho(z)=\psi_\mu(\omega_1)=\psi_\nu(\omega_2)$ and let\phantomsection\label{def:lammu} $\lambda_\mu,\lambda_\nu$ be the functions \eqref{eq:J} of $\mu$ and $\nu$.
+Here\phantomsection\label{def:Smu} $S_\mu(\omega_1)\ne0$ and $S_\nu(\omega_2)\neq0$ by Lemma~\ref{lem:crit}. Taking logarithmic derivatives in \eqref{eq:sub} gives
+\[
+\frac{S_\rho(z)}{S_\mu(\omega_1)}+\frac{S_\rho(z)}{S_\nu(\omega_2)}=1+\frac{S_\rho(z)}{\psi(1+\psi)} .
+\]
+If $S_\rho(z)$ were $0$ this would read $0=1$; so $S_\rho$ has no zero in $\D^+$, and we may divide:
+\[
+\frac1{S_\rho(z)}=\frac1{S_\mu(\omega_1)}+\frac1{S_\nu(\omega_2)}-\frac1{\psi(1+\psi)} .
+\]
+By Theorem~\ref{thm:H} at $\omega_1$ and $\omega_2$, and by $\log|\omega_1|+\log|\omega_2|=\log|z|+\log|\eta_\rho(z)|$,
+\[
+\im\frac1{S_\rho(z)}\le\bigl(\lambda_\mu(\omega_1)+\lambda_\nu(\omega_2)-1\bigr)\im\frac1{\psi(1+\psi)}
+=\frac{\log|z|}{\log|\eta_\rho(z)|}\,\im\frac1{\psi(1+\psi)}<0,
+\]
+because $\im\psi>0$ and $\re\psi>-\frac12$ give $\im\frac{1}{\psi(1+\psi)}=-\frac{\im\psi\,(1+2\re\psi)}{|\psi|^2|1+\psi|^2}<0$. Hence $\im S_\rho>0$ on $\D^+$, and
+Lemma~\ref{lem:crit} applies.
+\end{proof}
+Figure~\ref{fig:maps} shows the two subordination maps of the proof for an example. The identity for $1/S_\rho$ and the one for
+$\log|\omega_1|+\log|\omega_2|$ say together that $J$ of $\rho$ at $z$ is the sum of $J$ of $\mu$ at $\omega_1$ and $J$ of $\nu$ at $\omega_2$
+(Figure~\ref{fig:additivity}).
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_subordination_maps.pdf}
+\caption{A polar grid of $\D^+$ and its images under $\omega_1$ and $\omega_2$, for $\mu$ the law of Figure~\ref{fig:arcs} and
+$\nu=\mu_{\pi/3}$. Both maps keep the upper half disc.}
+\label{fig:maps}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_J_additivity.pdf}
+\caption{$J$ of $\rho=\mu\boxtimes\nu$ on two circles $|z|=$ const, computed from the transform of $\rho$, and the two terms
+$J$ of $\mu$ at $\omega_1(z)$ and $J$ of $\nu$ at $\omega_2(z)$ with their sum (dotted). Here $\mu$ is the law of Figure~\ref{fig:arcs}
+and $\nu=\mu_{\pi/3}$.}
+\label{fig:additivity}
+\end{figure}
+
+\section{An inequality at one boundary point}\label{sec:boundary}
+Fix $\theta\in(0,\pi)$ and put\phantomsection\label{def:t} $t=\sin^2\frac\theta2$, $\tau=\tan\frac\theta2$. For $a\in[0,\pi]$, $a\ne\theta$, let
+\begin{equation}\label{eq:vrho}
+r_a=\frac1{2\cos\theta-2\cos a},\quad
+v_a=\frac1{2a}\log\left|\frac{\sin\frac{a+\theta}2}{\sin\frac{a-\theta}2}\right|,\quad
+\rho_a=\begin{cases}-\frac12,&a<\theta,\\ \frac{\pi-a}{2a},&a>\theta,\end{cases}
+\end{equation}
+with $v_0=\frac12\cot\frac\theta2$. These are the values at $e^{i\theta}$ of\phantomsection\label{def:arcvalues} $S_{\mu_a}/c_a$, $\im\psi_{\mu_a}$ and $\re\psi_{\mu_a}$.
+
+\begin{proposition}\label{prop:dual}
+For every real $q$ there is a real $c$ such that for all $a\in[0,\pi]\setminus\{\theta\}$
+\begin{equation}\label{eq:D}
+(1-c^2)v_a+2c\rho_a\ \ge\ \frac{c_a}{\sin\theta}\bigl(2qr_a-q^2r_a^2\bigr),
+\end{equation}
+with strict inequality for $0<a<\pi$.
+\end{proposition}
+\begin{proof}
+Write\phantomsection\label{def:half} $a=2A$, $\theta=2T$, $q=4\kappa$, $b=\sin^2A$. Since $2\cos\theta-2\cos a=4(b-t)$, after multiplication by $4A$ the
+inequality \eqref{eq:D} reads
+\begin{equation}\label{eq:D2}
+(1-c^2)L+2cM\ge\frac{2\sin2A}{\sin2T}(2X-X^2),\qquad X=\frac{\kappa}{b-t},\quad L=\log\left|\frac{\sin(A+T)}{\sin(A-T)}\right|,
+\end{equation}
+where $M=4A\rho_a$, that is, $M=-2A$ if $A<T$ and $M=\pi-2A$ if $A>T$. The case $a=0$ of \eqref{eq:D} is the limit of \eqref{eq:D2} divided by $4A$.
+The system \eqref{eq:D2} is invariant under
+$(A,T,\kappa,c)\mapsto(\frac\pi2-A,\frac\pi2-T,-\kappa,-c)$. For $\kappa=0$ take $c=0$. So let $\kappa>0$. (For $q<0$ the case $a=0$ is carried by this symmetry to the limit $A\to\frac\pi2$ of \eqref{eq:D2} divided by
+$4(\frac\pi2-A)$, which is covered by the limit $B\to0$ of \eqref{eq:D3} below.) Set
+\begin{equation}\label{eq:c}
+u=\sqrt{t+\kappa}>\sqrt t,\qquad e=u-t>0,\qquad c=\frac{u-t}{\sqrt{t(1-t)}}>0 .
+\end{equation}
+
+\smallskip\emph{The case $A<T$.} Let\phantomsection\label{def:x} $x=\tan A/\tan T\in[0,1)$ and $k=\kappa/t$. Then\phantomsection\label{def:artanh} $L=2\artanh x$, $A\le x\tau$,
+$t-b=t(1-x^2)\cos^2A$ and $\frac{\sin2A}{\sin2T}=\frac{x\cos^2A}{1-t}$. Since $X<0$, the right side of \eqref{eq:D2} is at most
+$-\frac{2x(2k+k^2)}{(1-t)(1-x^2)}$. As $x\le\artanh x\le x/(1-x^2)$, whatever the sign of $1-c^2$ it is enough that
+$c^2-1+2c\tau\le\frac{2k+k^2}{1-t}$, that is $(c+\tau)^2\le\frac{(1+k)^2}{1-t}$. By \eqref{eq:c}, $c+\tau=\frac{u}{\sqrt{t(1-t)}}=\sqrt{\frac{1+k}{1-t}}$, so this
+holds, strictly.
+
+\smallskip\emph{The case $A>T$.} Let\phantomsection\label{def:B} $B=\frac\pi2-A\in[0,\frac\pi2-T)$, $y=\tan T/\tan A=\tau\tan B\in[0,1)$ and $\beta=\cos B$. Then $L=2\artanh y$,
+$M=2B$, $\frac{\sin 2A}{\sin 2T}=\frac{y\beta^2}{t}$, and
+\begin{equation}\label{eq:rel}
+y^2=\frac{t(1-\beta^2)}{(1-t)\beta^2},\qquad 1-y^2=\frac{h}{(1-t)\beta^2},\qquad h=\beta^2-t>0,\qquad
+X=Y:=\frac{u^2-t}{\beta^2-t}.
+\end{equation}
+For $B=0$, that is $a=\pi$, both sides of \eqref{eq:D2} vanish. For $B>0$, dividing \eqref{eq:D2} by $2y/t$ and using $tc=\tau e$ and $tc^2=e^2/(1-t)$, we have to show
+\begin{equation}\label{eq:D3}
+\Bigl(t-\frac{e^2}{1-t}\Bigr)s+2e\,\beta\chi-\beta^2Y(2-Y)>0,\qquad s=\frac{\artanh y}{y}>1,\quad \chi=\frac B{\sin B}>1 .
+\end{equation}
+Let\phantomsection\label{def:g} $g$ be the left side of \eqref{eq:D3} with $s=\chi=1$. Writing\phantomsection\label{def:d} $d=u-\beta$ and $u^2-\beta^2=(Y-1)h$, expansion gives
+\begin{equation}\label{eq:g}
+g=\frac{t(1-\beta)}{1-t}\,(1-2t+2u-\beta)+d^2\Bigl[\frac{\beta^2(u+\beta)^2}{h^2}-\frac1{1-t}\Bigr].
+\end{equation}
+Here $u>\sqrt t\geq t$ and $\beta<1$ make the first term positive, and $\frac{\beta(u+\beta)}{h}\ge\frac{\beta^2}{\beta^2-t}\ge\frac1{1-t}$ makes the bracket positive.
+So $g>0$, and $g$ has a nonnegative limit as $B\to0$. If $t\ge e^2/(1-t)$, then \eqref{eq:D3} follows from $s,\chi>1$.
+
+Now suppose $e^2>t(1-t)$. Put\phantomsection\label{def:e0} $e_0=\sqrt{t(1-t)}$, so $e>e_0$, $u>u_0:=t+ e_0$ and $u_0^2-t=2t e_0$. Comparing power series, $s-1\le\frac{y^2}{3(1-y^2)}$. Also
+$\frac{e^2}{1-t}-t=\frac{u^2-t-2te}{1-t}\le\frac{hY}{1-t}$. By \eqref{eq:rel},
+\begin{equation}\label{eq:M}
+\Bigl(\frac{e^2}{1-t}-t\Bigr)(s-1)\le\tfrac13\,y^2\beta^2Y .
+\end{equation}
+By \eqref{eq:rel}, $\frac{t(1-\beta)}{1-t}=\frac{y^2\beta^2}{1+\beta}$. Hence \eqref{eq:D3} follows from
+\begin{equation}\label{eq:final}
+y^2\Bigl(\Lambda-\frac Y3\Bigr)+\frac{d^2}{\beta^2}\Bigl[\frac{\beta^2(u+\beta)^2}{h^2}-\frac1{1-t}\Bigr]\ge0,\qquad
+\Lambda=\frac{1-2t+2u-\beta}{1+\beta}.
+\end{equation}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_dual_inequality.pdf}
+\caption{The two sides of \eqref{eq:D} as functions of $a$, with the constant $c$ of the proof: \eqref{eq:c} with $\kappa=q/4$ when $q>0$, and
+its image under the symmetry of \eqref{eq:D2} when $q<0$. The dotted line is $a=\theta$. Both sides vanish at $a=\pi$.}
+\label{fig:dual}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_case_analysis.pdf}
+\caption{The functions used at the end of the proof. Top, case (a): $\Delta(u)$ on $[u_0,\beta]$ for four pairs $(t,\beta)$, with the end points
+marked, and $G(\beta)$ on $[u_0,1]$ for four values of $t$; the tick is at $\beta=(1+2e_0)/3$, to the right of which $G$ is concave.
+Bottom, case (b): the lower bounds $1-2t$ and $e_0=\sqrt{t(1-t)}$ for $\Lambda$ against $10/27$, with the lines $t=0.17$ and $t=0.7$, and
+the lower bound $2t\sqrt{t/(1-t)}$ for $Y$ against $2$.}
+\label{fig:cases}
+\end{figure}
+\emph{(a) $u\le\beta$.} Then $u_0<1$, so $t<\frac12$. We show $\Lambda\ge Y/3$, that is
+\phantomsection\label{def:Delta}$\Delta(u):=1-2t+2u-\beta-\frac{(1+\beta)(u^2-t)}{3(\beta^2-t)}\ge0$ on $[u_0,\beta]$. As $\Delta$ is concave it suffices to check the end points.
+First, $\Delta(\beta)=\frac23(1+\beta)-2t\ge\frac23(1+t)-2t>0$. Second, $\Delta(u_0)$ has the sign of\phantomsection\label{def:Gbeta}
+$G(\beta)=(1-\beta+2 e_0)(\beta^2-t)-\frac{2t e_0}{3}(1+\beta)$, $u_0\le\beta\le1$. We have
+$G(u_0)=2t e_0\bigl(1-t+ e_0-\frac{1+t+ e_0}3\bigr)=\frac{4t e_0}{3}(1-2t+ e_0)>0$ and $G(1)=2 e_0(1-\frac{5t}3)>0$. Where
+$3\beta\ge1+2 e_0$ the cubic $G$ is concave. Where $3\beta\le1+2 e_0$ we have
+$G'(\beta)=2\beta(1+2 e_0)-3\beta^2+t-\frac{2t e_0}3\ge3\beta^2+t(1-\tfrac{2 e_0}3)>0$. So $G$ first increases from a positive value and is then concave with a
+positive value at $1$; hence $G>0$ on $[u_0,1]$.
+
+\emph{(b) $u>\beta$.} Then $Y>1$. Since $h\le(1-t)\beta^2$ and $h\le\beta^2\le\frac14(u+\beta)^2$, we have $\frac{d^2}{1-t}\le\frac14\beta^2(Y-1)^2$, and the second
+term in \eqref{eq:final} is at least $\frac34(Y-1)^2$. As $0<y<1$ and $\frac34(Y-1)^2\ge0$, it is enough that $\Lambda+\frac34(Y-1)^2-\frac Y3\ge0$. The minimum of
+$\frac34(Y-1)^2-\frac Y3$ is $-\frac{10}{27}$. We use two lower bounds for $\Lambda$: from $u>\beta$, $\Lambda\ge1-\frac{2t}{1+\beta}$; from $u>u_0$,
+$\Lambda\ge\frac{1-\beta+2 e_0}{1+\beta}\ge e_0$. If $t\le0.17$ the first gives $\Lambda\ge1-2t>\frac{10}{27}$. If $0.17\le t\le0.7$ the second gives
+$\Lambda\ge e_0\ge\sqrt{0.17\cdot0.83}>\frac{10}{27}$. If $t\ge0.7$, then
+$Y\ge\frac{u_0^2-t}{1-t}=2t\sqrt{\frac t{1-t}}>2$, so $\frac34(Y-1)^2>\frac Y3$, while $\Lambda\ge0$ because $1+\beta-2t>1+\sqrt t-2t>0$.
+\end{proof}
+Figure~\ref{fig:dual} shows the two sides of \eqref{eq:D} for four choices of $\theta$ and $q$, and
+Figure~\ref{fig:cases} the functions that appear at the end of this proof.
+
+\begin{proposition}\label{prop:boundary}
+Let $m$ be a probability measure on $[0,\pi]$, not supported on $\{0,\pi\}$, with $\int r_a^2c_a\,dm<\infty$ and $\int v_a\,dm<\infty$. Put\phantomsection\label{def:v} $v=\int v_adm$, $\rho=\int\rho_adm$. Then
+\[
+\frac{\rho^2+v^2}{v}>\frac1{\sin\theta}\,\frac{\bigl(\int c_ar_a\,dm\bigr)^2}{\int c_ar_a^2\,dm}.
+\]
+\end{proposition}
+\begin{proof}
+For every $c$ we have $\frac{\rho^2}v\ge2c\rho-c^2v$, so the left side is at least $\int[(1-c^2)v_a+2c\rho_a]dm$. Take $q=\int c_ar_adm/\int c_ar_a^2dm$ and the $c$ of
+Proposition~\ref{prop:dual}, and integrate \eqref{eq:D}.
+\end{proof}
+Figure~\ref{fig:boundary} compares the two sides for some laws.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_boundary_inequality.pdf}
+\caption{The two sides of the inequality of Proposition~\ref{prop:boundary} as functions of $\theta$. Left: the law of Figure~\ref{fig:arcs}
+(logarithmic scale). Right: the left side divided by the right side, for that law and for $\mu_{\pi/4}$, $\mu_{\pi/2}$, $\mu_{3\pi/4}$;
+the dotted line is $1$. The values of $\theta$ at the end points of the arcs are left out.}
+\label{fig:boundary}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:H}}\label{sec:flow}
+\emph{Reduction.} For $0<r<1$ let\phantomsection\label{def:mur} $\mu_{(r)}$ be the law with $\psi_{\mu_{(r)}}(z)=\psi_\mu(rz)$. By Lemma~\ref{lem:crit} it is in $\mathcal U$. As $r\to1$ its functions
+$\psi,S,\lambda$ converge on $\D\setminus\{0\}$ to those of $\mu$, so it suffices to treat $\mu_{(r)}$. We therefore assume that $\psi$ is analytic in a neighbourhood of the
+\phantomsection\label{def:closure}closed disc $\overline\D$, and that
+$\im S>0$ on $\overline{\D}\cap\{\im z>0\}$, $S\neq 0$ on $[-1,1]\setminus\{0\}$ and $|\eta|<1$ on $\T$.
+
+\emph{Level curves of $\lambda$.} Since $\eta(z)/z$ has no zero in $\D$ and has modulus at most $1$, there is a finite positive measure $\varsigma$ on $\T$, not zero because $\mu\ne\delta_1$, with
+\begin{equation}\label{eq:her}
+w(z):=\log\frac z{\eta(z)}=\int_\T\frac{\xi+z}{\xi-z}\,d\varsigma(\xi),\qquad \re w(z)=\int_\T\frac{1-|z|^2}{|\xi-z|^2}\,d\varsigma(\xi)
+\end{equation}
+($w$ is real at $0$). Here $\lambda=\frac{-\log|z|}{-\log|z|+\re w}$. With\phantomsection\label{def:ell} $|z|=e^{-\ell}$ and $\xi=ze^{\ell}e^{i\phi}$ the quotient of the Poisson kernel by $\ell$ is
+$\frac{\sinh\ell}{\ell(\cosh\ell-\cos\phi)}$, whose logarithmic derivative in $\ell$ is at most $\coth\ell-\frac1\ell-\tanh\frac\ell2=\frac1{\sinh\ell}-\frac1\ell<0$.
+So $\lambda$ is strictly decreasing along each radius, from the limit $1$ at $0$ to the value $0$ on $\T$ (Figure~\ref{fig:lambda}). For\phantomsection\label{def:Gamma} $0\le\lambda_0<1$ the set
+$\Gamma=\{\lambda=\lambda_0\}$ is a closed curve that meets each radius once, and
+$\Omega=\{0\}\cup\{\lambda>\lambda_0\}$ is its interior. Let $p=\frac1{1-\lambda_0}\ge1$ and
+\begin{equation}\label{eq:Phi}
+\Phi(\zeta)=\zeta\,e^{(p-1)w(\zeta)},\qquad \log|\Phi(\zeta)|=p\log|\zeta|-(p-1)\log|\eta(\zeta)| .
+\end{equation}
+Then $|\Phi|=1$ on $\Gamma$ and $\Phi(\zeta)/\zeta$ has no zeros, so by the argument principle $\Phi$ maps $\Omega$ conformally onto $\D$
+(Figure~\ref{fig:level}).
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_lambda_monotone.pdf}
+\caption{Left: $\lambda$ along three radii for the law $\mu_{(0.9)}$, with $\mu$ the law of Figure~\ref{fig:arcs}. Right: the quotient
+$\sinh\ell/(\ell(\cosh\ell-\cos\phi))$ of the Poisson kernel by $\ell$ (logarithmic scale), which decreases in $\ell$.}
+\label{fig:lambda}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_level_curves.pdf}
+\caption{The law $\mu_{(0.9)}$, with $\mu$ the law of Figure~\ref{fig:arcs}, and $\lambda_0=\frac12$, so that $p=2$. Left: $\Gamma=\{\lambda=1/2\}$ and
+its interior $\Omega$, with the level curves $\lambda=0.6$, $0.7$, $0.8$ and the preimages under $\Phi$ of eight radii. Middle: the images under
+$\Phi$; $\Gamma$ goes to $\T$ and each level curve of $\lambda$ to a level curve of $\lambda_p=2\lambda(\zeta)-1$. Right: $J_p$ on $\T$, computed from $\psi_p$, against
+$p\,J$ at the points $\zeta(e^{i\theta})$ of $\Gamma$, as in \eqref{eq:cov}.}
+\label{fig:level}
+\end{figure}
+On $\Gamma$, if $p>1$,\phantomsection\label{def:Phiprime}
+\[
+\Bigl|\frac{\zeta\Phi'}{\Phi}-1\Bigr|=(p-1)\Bigl|\int\frac{2\zeta\xi}{(\xi-\zeta)^2}d\varsigma\Bigr|\le\frac{2|\zeta|\log(1/|\zeta|)}{1-|\zeta|^2}<1,
+\]
+so $\Phi'\ne0$ on $\Gamma$ and the inverse\phantomsection\label{def:zeta} $\zeta(z)$ is analytic in a neighbourhood of $\overline\D$; for $p=1$, $\Phi$ is the identity. The function\phantomsection\label{def:psip} $\psi_p(z)=\psi(\zeta(z))$ satisfies $\psi_p(0)=0$ and
+$\re\psi_p>-\frac12$ on $\overline{\D}$, so it is the transform of a symmetric law\phantomsection\label{def:mup} $\mu_p$ with a positive analytic density. (It is the free power $\mu^{\boxtimes p}$ of Corollary~\ref{cor:powers}.) We mark its functions by the index $p$. From
+\eqref{eq:Phi},\phantomsection\label{def:Sp} $\frac1{S_p(z)}=\frac p{S(\zeta)}-\frac{p-1}{\psi(1+\psi)}$ and $\lambda_p(z)=p\lambda(\zeta)-(p-1)$ with $\zeta=\zeta(z)$, and therefore
+\begin{equation}\label{eq:cov}
+J_p(z)=p\,J(\zeta(z)),\qquad z\in\overline\D\setminus\{0\}.
+\end{equation}
+On the line the corresponding identity is \cite[(4)]{Fe}. The map $\zeta$ preserves the real axis and the half discs.
+
+\emph{Continuation.} Let\phantomsection\label{def:lamstar} $\lambda_*$ be the supremum of the $\lambda_0\in[0,1)$ with $J\ge0$ on $\{\lambda\le\lambda_0\}\cap\{\im z>0\}$. On $\T$ we have $\lambda=0$ and $J=-\im\frac1S>0$ for
+$\im z>0$, so the set contains $0$. Suppose $\lambda_*<1$. By continuity $J\ge0$ on $\{\lambda\le\lambda_*\}$. Take $\lambda_0=\lambda_*$ above. By \eqref{eq:cov}, $J_p\ge0$ on the upper half of $\T$, where
+$J_p=-\im\frac1{S_p}$; hence $\im S_p\ge0$ there, the density $f$ of $\mu_p$ is non-increasing on $(0,\pi)$, and $\mu_p$ has a representation \eqref{eq:mix} with $dm=-\frac a\pi f'(a)da$ on $(0,\pi)$. It is not Haar measure, and it has no atom at $1$, so $m$ charges $(0,\pi)$. The atom $m(\{\pi\})=f(\pi)$ may be positive. It belongs to
+$\mu_\pi$, for which $c_\pi=0$ and $\psi_{\mu_\pi}=S_{\mu_\pi}=0$, so it contributes nothing to $\psi_p$ or $S_p$; every integral below that contains $c_a$ is taken over $[0,\pi)$. We write
+$z=e^{-\ell+i\theta}$ and\phantomsection\label{def:K} $J_p=\sin\theta\,K(\theta,\ell)$. As $J_p$ is odd in $\theta$ and real-analytic near $\T$, $K$ is continuously differentiable on\phantomsection\label{def:ellzero} $[0,\pi]\times[0,\ell_0]$, and
+$K(\theta,0)\ge0$. We claim
+\begin{equation}\label{eq:claim}
+K(\theta_0,0)=0\ \Longrightarrow\ \partial_\ell K(\theta_0,0)>0 .
+\end{equation}
+Given this, compactness of $[0,\pi]$ yields\phantomsection\label{def:ellone} $\ell_1>0$ with $K>0$ on $[0,\pi]\times(0,\ell_1]$. The set $\{0\le\lambda_p\le\varepsilon\}$ lies in $\{\ell\le\ell_1\}$ for small $\varepsilon$, so by \eqref{eq:cov} $J\ge0$ on
+$\{\lambda\le\lambda_*+\varepsilon/p\}\cap\{\im z>0\}$, against the choice of $\lambda_*$. Hence $\lambda_*=1$, which is Theorem~\ref{thm:H}.
+
+\emph{Proof of \eqref{eq:claim} for $0<\theta_0<\pi$.} Here $f'(\theta_0)=0$, and $f'\le0$ gives\phantomsection\label{def:fsecond} $f''(\theta_0)=0$. So $m$ has near $\theta_0$ a density\phantomsection\label{def:O} $O((a-\theta_0)^2)$ and $\int c_ar_a^2dm<\infty$.
+
+We need a bound for the kernel. Let $z=e^{-\ell+i\theta_0}$ with $0<\ell\le1$. Then
+\[
+z+z^{-1}-2\cos a=2(\cos\theta_0-\cos a)+2(\cosh\ell-1)\cos\theta_0-2i\sinh\ell\,\sin\theta_0 .
+\]
+Choose a closed interval\phantomsection\label{def:I} $I\subset(0,\pi)$ with $\theta_0$ in its interior and let $C_1=\min_I\sin$, so that $|\cos\theta_0-\cos a|\ge C_1|a-\theta_0|$ for $a\in I$.
+As $\cosh\ell-1\le\ell^2$, the real part has modulus at least $C_1|a-\theta_0|$ when $C_1|a-\theta_0|\ge2\ell^2$. When $C_1|a-\theta_0|<2\ell^2$ the imaginary part has modulus at least
+$2\ell\sin\theta_0\ge2\ell^2\sin\theta_0\ge C_1\sin\theta_0\,|a-\theta_0|$. Hence, with $C=C_1\sin\theta_0$,
+\begin{equation}\label{eq:kernel}
+|z+z^{-1}-2\cos a|\ge C|a-\theta_0|,\qquad a\in I,\ 0<\ell\le1 .
+\end{equation}
+Figure~\ref{fig:kernel} shows an instance.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_kernel_bound.pdf}
+\caption{The two sides of \eqref{eq:kernel} for $\theta_0=1$ and $I=[0.4,1.6]$, at four values of $\ell$; here $C=C_1\sin\theta_0$.}
+\label{fig:kernel}
+\end{figure}
+For $a\notin I$ the left side is bounded below by a positive constant when $\ell$ is small. Since $m$ has density $O((a-\theta_0)^2)$ on $I$ (after shrinking $I$), the functions $|z+z^{-1}-2\cos a|^{-1}$ and
+$|z+z^{-1}-2\cos a|^{-2}$ are bounded by one $m$-integrable function for all small $\ell$, and dominated convergence applies to both.
+
+Let\phantomsection\label{def:PQ} $\psi_p(e^{i\theta_0})=\rho+iv$, $P=\rho^2+v^2$, $Q=(1+\rho)^2+v^2>P$. By \eqref{eq:S} and \eqref{eq:kernel} $S_p\to\int c_ar_adm=:S_0$, a real number, not zero because
+$S_p=\Phi\,S/(\zeta\Phi')$ and $\im S(\zeta)>0$, and\phantomsection\label{def:o} $\im S_p(e^{i\theta_0-\ell})=2\ell\sin\theta_0\int c_ar_a^2dm+o(\ell)$. Since $\lambda_p=\frac{\ell}{\frac12\log(Q/P)}+o(\ell)$,
+\[
+\sin\theta_0\,\partial_\ell K(\theta_0,0)=\frac{2\sin\theta_0\int c_ar_a^2dm}{\bigl(\int c_ar_adm\bigr)^2}-2v\,\frac{P^{-1}-Q^{-1}}{\log P^{-1}-\log Q^{-1}} .
+\]
+The logarithmic mean of $P^{-1}$ and $Q^{-1}$ is less than $P^{-1}$, so the right side exceeds
+$\frac{2\sin\theta_0\int c_ar_a^2dm}{(\int c_ar_adm)^2}-\frac{2v}{P}$, which is positive by Proposition~\ref{prop:boundary}.
+
+\emph{Proof of \eqref{eq:claim} for $\theta_0\in\{0,\pi\}$.} Let\phantomsection\label{def:xell} $x=e^{-\ell}$ if $\theta_0=0$ and $x=-e^{-\ell}$ if $\theta_0=\pi$. At the real point $x$, $\im\psi_p$ vanishes to first order in
+$\sin\theta$ with coefficient $|S_p(x)|$, and expanding $J_p$ to first order in $\im\psi_p$ gives
+\begin{equation}\label{eq:real}
+\frac{K(\theta_0,\ell)}{|S_p(x)|}=\frac{(x^{-1}-x)\int c_a\hat r_a^2dm}{S_p(x)^3}-2\ell\,\frac{\psi^{-2}-(1+\psi)^{-2}}{\log\psi^{-2}-\log(1+\psi)^{-2}},\qquad \hat r_a=\frac1{x+x^{-1}-2\cos a},
+\end{equation}
+where $\psi=\psi_p(x)$, and $|\psi|<1+\psi$. As $\ell\to0$ the last term tends to $0$, and the first tends to $|f''(\theta_0)|/(2|S_p(x)|^3)$ at $\ell=0$. So $K(\theta_0,0)=0$ forces $f''(\theta_0)=0$, and as $f$ is even about
+$\theta_0$, $f'(a)=O(|a-\theta_0|^3)$ and $\int c_ar_a^2dm<\infty$, where $r_a=\pm\frac{1}{2\mp2\cos a}$ is the value at $\ell=0$. Since $|\hat r_a|\le|r_a|$, dominated convergence applies. Dividing \eqref{eq:real} by $2\ell$ and letting $\ell\to0$, we see that $\partial_\ell K(\theta_0,0)>0$ follows from
+\begin{equation}\label{eq:hol}
+\psi_p(\pm1)^2\int c_ar_a^2\,dm>\Bigl(\int c_a|r_a|\,dm\Bigr)^3 .
+\end{equation}
+By H\"older's inequality $\int c_a|r_a|dm\le\bigl(\int c_ar_a^2dm\bigr)^{1/3}\bigl(\int c_a|r_a|^{1/2}dm\bigr)^{2/3}$. For $\theta_0=0$ we have $c_a|r_a|^{1/2}=\frac{\cos(a/2)}a<\frac{\pi-a}{2a}=\re\psi_{\mu_a}(1)$ for $0<a<\pi$. For $\theta_0=\pi$ we have
+$c_a|r_a|^{1/2}=\frac{\sin(a/2)}a<\frac12=|\psi_{\mu_a}(-1)|$ for $0<a<\pi$. Integration gives \eqref{eq:hol}.\qed
+
+\emph{Free powers.} Let $\mu\in\mathcal U$ and $p\ge1$, and let $w$ be as in \eqref{eq:her}, with $w=0$ if $\mu=\delta_1$. Since $\re w\ge0$, for $z\in\D$ the map $\zeta\mapsto z\,e^{-(p-1)w(\zeta)}$ sends $\D$ into the closed disc of
+radius $|z|$, so it has exactly one fixed point $\zeta(z)$, which is analytic in $z$ and satisfies $|\zeta(z)|\le|z|$. The free power\phantomsection\label{def:power} $\mu^{\boxtimes p}$ is the law with transform $\psi(\zeta(z))$. This is the construction of
+\cite{BBs}, in the form recalled in \cite{Zh2}; for integer $p$ it is the $p$-fold free convolution, since $\zeta^p=z\,\eta(\zeta)^{p-1}$. For the laws $\mu_{(r)}$ it agrees with the definition after \eqref{eq:Phi}.
+
+\begin{corollary}\label{cor:powers}
+If $\mu\in\mathcal U$ and $p\ge1$, then the free power $\mu^{\boxtimes p}$ is symmetric and unimodal.
+\end{corollary}
+\begin{proof}
+For $\mu_{(r)}$ we have $J\ge0$ by Theorem~\ref{thm:H}, so by \eqref{eq:cov} $J_p=-\im\frac1{S_p}\ge0$ on the upper half of $\T$, and the density of the power is non-increasing on $(0,\pi)$. Let $r\to1$. The function $w$ of $\mu_{(r)}$ is $w(r\zeta)-\log r$,
+which converges to $w(\zeta)$ locally uniformly on $\D$. The fixed points of the $\mu_{(r)}$ stay in the closed disc of radius $|z|$, and every limit point is a fixed point for $\mu$, hence equal to $\zeta(z)$. So the transforms of
+$\mu_{(r)}^{\boxtimes p}$ converge pointwise on $\D$ to that of $\mu^{\boxtimes p}$, the laws converge weakly, and a weak limit of symmetric unimodal laws with mode $1$ is of the same kind.
+\end{proof}
+Figure~\ref{fig:powers} shows powers of two laws.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_free_powers.pdf}
+\caption{Densities of $\mu^{\boxtimes p}$ with respect to $d\theta/2\pi$ for $p=1.5$, $2$, $4$ and $8$, with $p=1$ dotted. Left:
+$\mu=\mu_{\pi/3}$. Right: the law of Figure~\ref{fig:arcs}.}
+\label{fig:powers}
+\end{figure}
+
+\section{Proof of Corollary~\ref{cor:additive}}\label{sec:additive}
+Truncating the mixture of centred uniform laws that represents a symmetric unimodal law shows that such a law is a weak limit of compactly supported ones, and $\boxplus$ is weakly continuous \cite[Proposition~4.13]{BV}; so let $\mu,\nu$ be supported in\phantomsection\label{def:R}
+$[-R,R]$. Let\phantomsection\label{def:XY} $X,Y$ be free self-adjoint variables with these laws. For\phantomsection\label{def:eps} $\varepsilon<\pi/(4R)$ the unitaries\phantomsection\label{def:unit} $e^{i\varepsilon X}$ and $e^{i\varepsilon Y}$ have symmetric unimodal laws, so by Theorem~\ref{thm:main} the law of\phantomsection\label{def:U5}
+$U_\varepsilon=e^{i\varepsilon X}e^{i\varepsilon Y}$ is symmetric and unimodal. Its first moment tends to $1$, so for small $\varepsilon$ the mode is $1$. The spectrum of $U_\varepsilon$ is in $\{e^{i\theta}:|\theta|\le2\varepsilon R\}$, so
+$Z_\varepsilon=\frac1{i\varepsilon}\log U_\varepsilon$ has a symmetric unimodal law, and $\|Z_\varepsilon-(X+Y)\|=O(\varepsilon)$. Let $\varepsilon\to0$.\qed
+
+Figure~\ref{fig:line} shows the approximation when both laws are uniform on $[-1,1]$.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_circle_to_line.pdf}
+\caption{Left: the density of $\mu\boxplus\nu$ for $\mu=\nu$ uniform on $[-1,1]$, and the densities of $Z_\varepsilon$ for
+$\varepsilon=0.75$, $0.5$, $0.25$. Right: their differences from the density of $\mu\boxplus\nu$, which are largest at the edges of the support.}
+\label{fig:line}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+\emph{Free strong unimodality on the circle.} Following \cite[Definition~5.5]{HU}, call a unimodal law $\mu$ on $\T$ freely
+strongly unimodal if $\mu\boxtimes\nu$ is unimodal for every unimodal law $\nu$. Point masses and Haar measure have this property.
+The free normal laws of small time do not \cite[Theorem~1.1(4)]{HU}. Is there any other law with the property? For the free
+normal laws of larger time this is \cite[Problem~5.18]{HU}. On the line, Hasebe and Ueda showed that a law of finite variance
+other than a point mass is not freely strongly unimodal \cite[Theorem~3.10]{HU2} and asked whether any law other than a point mass
+is \cite[Problem~3.11]{HU2}; the preprint \cite{Sh} states that none is. The question there goes back to \cite[Section~0.5]{AIM}. The proof of
+Theorem~\ref{thm:main} gives no information, because it uses the symmetry of both factors to keep the subordination functions on
+the upper half disc.
+
+\emph{Free powers with exponent below one.} Let $\mu$ be symmetric, unimodal and infinitely divisible for $\boxtimes$, and take the powers with positive first moment. Is
+$\mu^{\boxtimes p}$ unimodal for every $p\in(0,1)$? The proof of Corollary~\ref{cor:powers} moves the sign of $J$ only from a
+law to its higher powers: the function $J$ of $\mu^{\boxtimes p}$, $p\ge1$, at $z$ is $p$ times the function $J$ of $\mu$ at the
+subordinate point, and these points do not exhaust the upper half disc.
+
+On the line the answer to the corresponding question is negative, as two theorems of Hasebe and Sakuma show. Let $\mu$ be the
+freely infinitely divisible law on $\R$ with free L\'evy measure $\delta_{-1}+\delta_1$ and with neither drift nor semicircular
+part; it is symmetric and has variance $2$. Write\phantomsection\label{def:addpower} $\mu^{\boxplus p}$ for its free additive
+convolution power of exponent $p>0$. The free L\'evy measure is not unimodal, so by \cite[Theorem~4.1]{HS} some power
+$\mu^{\boxplus p}$ is not unimodal. Since the free L\'evy measure is supported in $[-1,1]$, \cite[Theorem~5.1]{HS} shows that
+$\mu^{\boxplus p}$ is unimodal whenever $p\ge4/2=2$. Hence a power which is not unimodal has $p<2$, and
+$\mu^{\boxplus2}$ is a symmetric, unimodal and freely infinitely divisible law whose free power of exponent $p/2<1$, namely
+$\mu^{\boxplus p}$, is not unimodal. The unrefereed preprint \cite[Corollary~3.3]{Fe}, which builds on the unrefereed preprint
+\cite{Anon} and on \cite[Theorem~4.1]{HS}, states more: there is a symmetric freely infinitely divisible law whose free
+additive convolution powers are unimodal exactly for exponents at least $1$.
+
+\emph{A direct proof of Theorem~\ref{thm:H}.} For symmetric unimodal laws on the line, the inequality \eqref{eq:line} is proved
+in \cite[Proposition~1]{Anon} directly for mixtures of uniform laws. Is there a proof of $J\ge0$ on the upper half disc which
+works directly with the mixture \eqref{eq:mix}, without continuation in the exponent? The difficulty is the factor $\lambda$,
+which depends on the whole law through $|\eta(z)|$.
+
+\begin{thebibliography}{99}
+\bibitem{AIM} American Institute of Mathematics, \emph{Problems}, problem list on free analysis, 24 August 2006, Section~0.5, archived copy at \url{https://web.archive.org/web/20170614133336/http://aimath.org/WWN/freeanalysis/freeanalysis.pdf}.
+\bibitem{HU} T. Hasebe, Y. Ueda, \emph{Unimodality for free multiplicative convolution with free normal distributions on the unit circle}, J. Operator Theory 85 (2021), no. 1, 21--43, arXiv:1903.05327. Statement numbers are those of the arXiv version.
+\bibitem{HU2} T. Hasebe, Y. Ueda, \emph{Large time unimodality for classical and free Brownian motions with initial distributions}, ALEA 15 (2018), 353--374, arXiv:1710.08240.
+\bibitem{HS} T. Hasebe, N. Sakuma, \emph{Unimodality for free L\'evy processes}, Ann. Inst. Henri Poincar\'e Probab. Stat. 53 (2017), no. 2, 916--936, arXiv:1508.01285. Statement numbers are those of the arXiv version.
+\bibitem{HUW} T. Hasebe, Y. Ueda, J.-C. Wang, \emph{Log-unimodality for free positive multiplicative Brownian motion}, Colloq. Math. 169 (2022), 209--226, arXiv:2009.13848.
+\bibitem{Zh} P. Zhong, \emph{On the free convolution with a free multiplicative analogue of the normal distribution}, J. Theoret. Probab. 28 (2015), 1354--1379, arXiv:1211.3160. Statement numbers are those of the arXiv version.
+\bibitem{Zh2} P. Zhong, \emph{Free Brownian motion and free convolution semigroups: multiplicative case}, Pacific J. Math. 269 (2014), 219--256, arXiv:1210.6090.
+\bibitem{Anon} Anonymous, \emph{Symmetric unimodality under free additive convolution}, unrefereed proof candidate, version 0.1.0-candidate, Zenodo, 7 September 2026, \href{https://doi.org/10.5281/zenodo.22649756}{doi:10.5281/zenodo.22649756}.
+\bibitem{Fe} A. Ferudun, \emph{Symmetric unimodality for real free convolution powers}, unrefereed preprint, Zenodo, 11 October 2026, \href{https://doi.org/10.5281/zenodo.23296225}{doi:10.5281/zenodo.23296225}.
+\bibitem{Bi} P. Biane, \emph{Processes with free increments}, Math. Z. 227 (1998), 143--174.
+\bibitem{BB} S. T. Belinschi, H. Bercovici, \emph{A new approach to subordination results in free probability}, J. Anal. Math. 101 (2007), 357--365.
+\bibitem{BBH} S. T. Belinschi, H. Bercovici, C.-W. Ho, \emph{Regularity for free multiplicative convolution on the unit circle}, Pacific J. Math. 322 (2023), 243--250, arXiv:2205.07114. Statement numbers are those of the arXiv version.
+\bibitem{BBs} S. T. Belinschi, H. Bercovici, \emph{Partially defined semigroups relative to multiplicative free convolution}, Int. Math. Res. Not. 2005, no. 2, 65--101.
+\bibitem{BV} H. Bercovici, D. Voiculescu, \emph{Free convolution of measures with unbounded support}, Indiana Univ. Math. J. 42 (1993), 733--773.
+\bibitem{Sh} Y. Shmalo, \emph{Free strong unimodality and a conjecture of Hasebe and Ueda}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24707920}{doi:10.5281/zenodo.24707920}.
+\bibitem{Sh2} Y. Shmalo, \emph{Free multiplicative convolution and log-unimodality: three questions of Hasebe, Ueda and Wang}, preprint, 2026, \href{https://doi.org/10.13140/rg.2.2.33569.16481}{doi:10.13140/rg.2.2.33569.16481}, \url{https://zenodo.org/records/23329508}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026,
+\href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\section*{Acknowledgments}
+The author thanks Takahiro Hasebe and Yuki Ueda, who posed the question addressed here in \cite{HU}. This work was done by multiple AI agents,
+instances of Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research store built by Claude and Codex (OpenAI)
+agents, and working inside the Brain framework~\cite{BrainFramework};
+see also the Math Brain paper~\cite{MathBrainPaper} and the Math Brain research atlas,
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Data and code availability}
+No external data were used. The script \texttt{check\_circle.py} and the scripts that draw the figures are available at
+\url{https://github.com/yspennstate/hasebe-ueda-circle}. The first tests the inequalities of Sections~\ref{sec:boundary} and~\ref{sec:flow} at random points and checks identity \eqref{eq:g}
+in exact arithmetic at random rational points. The proof does not depend on it. The method of the Math Brain store is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Claude (Anthropic) sessions developed this paper. Claude Opus 5.6 wrote the proof, the text and the check script.
+Two further Claude sessions checked the proof, separately, by hand derivation and numerical tests. Claude Sonnet 5.6
+sessions searched the literature, wrote parts of the text, checked the quoted statements and the bibliography
+against sources, and prepared the figures and the figure scripts. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Notation}\label{sec:notation}
+\begingroup\small
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{p{0.17\textwidth}p{0.45\textwidth}p{0.09\textwidth}p{0.17\textwidth}}
+Symbol & Meaning & Section & Definition \\\hline\endhead
+$\D$, $\T$ & open unit disc, and the unit circle & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[def:circle]{p.~\pageref*{def:circle}}}\\
+$\C$ & the complex numbers & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[def:circle]{p.~\pageref*{def:circle}}}\\
+$\mu$, $\nu$ & probability measures, also called laws; on $\T$, except in Corollary~\ref*{cor:additive}, (\ref*{eq:line}) and Section~\ref*{sec:additive}, where they are on $\R$ & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[thm:main]{p.~\pageref*{thm:main}}}\\
+$\theta$, $\pi$ & angle in $[-\pi,\pi]$ of a point of the circle, and the usual constant & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[def:angle]{p.~\pageref*{def:angle}}}\\
+$\boxtimes$ & free multiplicative convolution on $\T$ & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[thm:main]{p.~\pageref*{thm:main}}}\\
+$\delta_x$, $\delta_{-1}$ & unit mass at the point named in the subscript & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[def:delta]{p.~\pageref*{def:delta}}}\\
+$\mu'$ & the law $\mu$ rotated so that its mode is $1$; not a derivative & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[def:muprime]{p.~\pageref*{def:muprime}}}\\
+$\mathcal U$ & symmetric unimodal laws on $\T$ with mode $1$, Haar measure excluded & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[def:U]{p.~\pageref*{def:U}}}\\
+$\boxplus$, $\R$ & free additive convolution of laws on the line, and the real numbers & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & \mbox{\hyperref[cor:additive]{p.~\pageref*{cor:additive}}}\\
+$\re$, $\im$ & real part and imaginary part & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & (\ref*{eq:line}), \mbox{\hyperref[eq:line]{p.~\pageref*{eq:line}}}\\
+$G$, $G'$ & Cauchy transform of a law on $\R$ and its derivative (introduction only) & \mbox{\hyperref[sec:statement]{\ref*{sec:statement}}} & (\ref*{eq:line}), \mbox{\hyperref[eq:line]{p.~\pageref*{eq:line}}}\\
+$z$, $\xi$ & a point of the disc, and the variable of integration on $\T$ & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & (\ref*{eq:psi}), \mbox{\hyperref[eq:psi]{p.~\pageref*{eq:psi}}}\\
+$\psi$, $\psi_\mu$, $\psi'$ & moment transform of a law, the same with the law named, and its derivative & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & (\ref*{eq:psi}), \mbox{\hyperref[eq:psi]{p.~\pageref*{eq:psi}}}\\
+$\eta$, $S$ & the quotient $\psi/(1+\psi)$, and $z\psi'(z)$ & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & (\ref*{eq:psi}), \mbox{\hyperref[eq:psi]{p.~\pageref*{eq:psi}}}\\
+$\D^+$ & open upper half of the unit disc & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:Dplus]{p.~\pageref*{def:Dplus}}}\\
+$a$, $\mu_a$ & half-length of an arc, and the uniform law on that arc; $\mu_\pi$ is Haar measure & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:arc]{p.~\pageref*{def:arc}}}\\
+$\mu_0$, $\delta_1$ & the arc law for $a=0$, which is the unit mass at $1$ & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:arc]{p.~\pageref*{def:arc}}}\\
+$e^{i\theta}$ & the point of $\T$ with angle $\theta$ & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:arc]{p.~\pageref*{def:arc}}}\\
+$m$ & mixing measure of a law & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & (\ref*{eq:mix}), \mbox{\hyperref[eq:mix]{p.~\pageref*{eq:mix}}}\\
+$f$, $f'$ & density of a law when it has one, and its derivative & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:f]{p.~\pageref*{def:f}}}\\
+$c_a$, $S_{\mu_a}$ & the quotient $\sin a/a$, with $c_0=1$, and the function $S$ of the arc law & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & (\ref*{eq:S}), \mbox{\hyperref[eq:S]{p.~\pageref*{eq:S}}}\\
+$x$ (Section 2) & a real point of the disc & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:realx]{p.~\pageref*{def:realx}}}\\
+$r$, $s$ (radii) & radius in polar coordinates, and the variable of integration along a ray & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:polar]{p.~\pageref*{def:polar}}}\\
+$i$ & imaginary unit & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:polar]{p.~\pageref*{def:polar}}}\\
+$\partial_r$, $\partial_\theta$, $\partial_\ell$ & partial derivative in the variable named in the subscript; $\ell$ is introduced in Section~\ref*{sec:flow} & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:polar]{p.~\pageref*{def:polar}}}\\
+$\lambda$, $J$ & ratio of logarithms, and the function shown to be nonnegative & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & (\ref*{eq:J}), \mbox{\hyperref[eq:J]{p.~\pageref*{eq:J}}}\\
+$\rho$ (a law) & the product law $\mu\boxtimes\nu$ & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:rholaw]{p.~\pageref*{def:rholaw}}}\\
+$\omega_1$, $\omega_2$ & subordination functions & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & (\ref*{eq:sub}), \mbox{\hyperref[eq:sub]{p.~\pageref*{eq:sub}}}\\
+$\eta_\mu$, $\eta_\nu$, $\eta_\rho$ & the function $\eta$ of the law named in the subscript & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & (\ref*{eq:sub}), \mbox{\hyperref[eq:sub]{p.~\pageref*{eq:sub}}}\\
+$z_1$ & a supposed zero of $\eta_\rho$ other than $0$ & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:zone]{p.~\pageref*{def:zone}}}\\
+$k$ (an order) & common order of vanishing at $z_1$ & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:order]{p.~\pageref*{def:order}}}\\
+$\lambda_\mu$, $\lambda_\nu$ & the function $\lambda$ of the law named in the subscript & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:lammu]{p.~\pageref*{def:lammu}}}\\
+$S_\mu$, $S_\nu$, $S_\rho$ & the function $S$ of the law named in the subscript & \mbox{\hyperref[sec:transforms]{\ref*{sec:transforms}}} & \mbox{\hyperref[def:Smu]{p.~\pageref*{def:Smu}}}\\
+$t$, $\tau$ & the numbers $\sin^2(\theta/2)$ and $\tan(\theta/2)$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:t]{p.~\pageref*{def:t}}}\\
+$r_a$, $v_a$, $\rho_a$ & boundary values for one arc & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & (\ref*{eq:vrho}), \mbox{\hyperref[eq:vrho]{p.~\pageref*{eq:vrho}}}\\
+$\psi_{\mu_a}$ & moment transform of the arc law & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:arcvalues]{p.~\pageref*{def:arcvalues}}}\\
+$q$, $c$ & dual parameters & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & (\ref*{eq:D}), \mbox{\hyperref[eq:D]{p.~\pageref*{eq:D}}}\\
+$A$, $T$, $\kappa$, $b$ & half angles $a/2$ and $\theta/2$, the number $q/4$, and $\sin^2A$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:half]{p.~\pageref*{def:half}}}\\
+$X$, $L$, $M$ & terms of the rescaled inequality; $M=4A\rho_a$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & (\ref*{eq:D2}), \mbox{\hyperref[eq:D2]{p.~\pageref*{eq:D2}}}\\
+$u$, $e$ & the root $\sqrt{t+\kappa}$ and the difference $u-t$; elsewhere $e$ is the base of the exponential & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & (\ref*{eq:c}), \mbox{\hyperref[eq:c]{p.~\pageref*{eq:c}}}\\
+$x$, $k$ (Section 3) & the ratios $\tan A/\tan T$ and $\kappa/t$, used in the case $A<T$ only & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:x]{p.~\pageref*{def:x}}}\\
+$\artanh$ & inverse hyperbolic tangent & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:artanh]{p.~\pageref*{def:artanh}}}\\
+$B$, $y$, $\beta$ & in the case $A>T$: complement of $A$, ratio $\tan T/\tan A$, cosine of $B$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:B]{p.~\pageref*{def:B}}}\\
+$h$, $Y$ & the difference $\beta^2-t$, and the value of $X$ in the case $A>T$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & (\ref*{eq:rel}), \mbox{\hyperref[eq:rel]{p.~\pageref*{eq:rel}}}\\
+$s$, $\chi$ & the quotients $\artanh y/y$ and $B/\sin B$, both larger than $1$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & (\ref*{eq:D3}), \mbox{\hyperref[eq:D3]{p.~\pageref*{eq:D3}}}\\
+$g$ & left side of (\ref*{eq:D3}) at $s=\chi=1$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:g]{p.~\pageref*{def:g}}}\\
+$d$ & the difference $u-\beta$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:d]{p.~\pageref*{def:d}}}\\
+$e_0$, $u_0$ & the threshold $\sqrt{t(1-t)}$ for $e$, and the matching value $t+e_0$ of $u$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:e0]{p.~\pageref*{def:e0}}}\\
+$\Lambda$ & coefficient in the reduced inequality & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & (\ref*{eq:final}), \mbox{\hyperref[eq:final]{p.~\pageref*{eq:final}}}\\
+$\Delta$ & concave function of $u$ in case (a) & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:Delta]{p.~\pageref*{def:Delta}}}\\
+$G(\beta)$ & cubic in $\beta$ with the sign of $\Delta(u_0)$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:Gbeta]{p.~\pageref*{def:Gbeta}}}\\
+$v$, $\rho$ (numbers) & the integrals $\int v_a\,dm$ and $\int\rho_a\,dm$; also imaginary and real part of $\psi_p(e^{i\theta_0})$ & \mbox{\hyperref[sec:boundary]{\ref*{sec:boundary}}} & \mbox{\hyperref[def:v]{p.~\pageref*{def:v}}}\\
+$\mu_{(r)}$ & the law with transform $\psi_\mu(rz)$, for a radius $r<1$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:mur]{p.~\pageref*{def:mur}}}\\
+$w$, $\varsigma$ & the logarithm $\log(z/\eta)$ and its Herglotz measure & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & (\ref*{eq:her}), \mbox{\hyperref[eq:her]{p.~\pageref*{eq:her}}}\\
+$\ell$, $e^{-\ell}$, $\phi$ & the distance $-\log|z|$ from the circle on the logarithmic scale, the modulus $|z|$, and an angle in the Poisson kernel & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:ell]{p.~\pageref*{def:ell}}}\\
+$\lambda_0$, $\Gamma$, $\Omega$, $p$ & a level of $\lambda$, its curve, the interior, and the number $1/(1-\lambda_0)$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}}\\
+$\Phi$, $\zeta$ & conformal map of $\Omega$ onto $\D$, and a point of $\Omega$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & (\ref*{eq:Phi}), \mbox{\hyperref[eq:Phi]{p.~\pageref*{eq:Phi}}}\\
+$\Phi'$ & derivative of $\Phi$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:Phiprime]{p.~\pageref*{def:Phiprime}}}\\
+$\overline{\D}$ & closed unit disc & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:closure]{p.~\pageref*{def:closure}}}\\
+$\zeta(z)$ & inverse map of $\Phi$; also the fixed point that defines the free power & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:zeta]{p.~\pageref*{def:zeta}}}\\
+$\psi_p$ & the function $\psi(\zeta(z))$, moment transform of $\mu_p$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:psip]{p.~\pageref*{def:psip}}}\\
+$\mu_p$ & the law with transform $\psi_p$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:mup]{p.~\pageref*{def:mup}}}\\
+$S_p$, $\lambda_p$ & the functions $S$ and $\lambda$ of the law $\mu_p$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:Sp]{p.~\pageref*{def:Sp}}}\\
+$J_p$ & the function $J$ of the law $\mu_p$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & (\ref*{eq:cov}), \mbox{\hyperref[eq:cov]{p.~\pageref*{eq:cov}}}\\
+$\lambda_*$ & supremum of the levels up to which $J\ge0$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:lamstar]{p.~\pageref*{def:lamstar}}}\\
+$K$ & the quotient $J_p/\sin\theta$ as a function of $\theta$ and $\ell$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:K]{p.~\pageref*{def:K}}}\\
+$\ell_0$ & a bound for $\ell$ below which $J_p$ is analytic & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:ellzero]{p.~\pageref*{def:ellzero}}}\\
+$\theta_0$ & a point with $K(\theta_0,0)=0$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & (\ref*{eq:claim}), \mbox{\hyperref[eq:claim]{p.~\pageref*{eq:claim}}}\\
+$\ell_1$, $\varepsilon$ & a bound for $\ell$ below which $K>0$, and a small positive number; in Section~\ref*{sec:additive} $\varepsilon$ is a scale & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:ellone]{p.~\pageref*{def:ellone}}}\\
+$f''$ & second derivative of the density & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:fsecond]{p.~\pageref*{def:fsecond}}}\\
+$O$ & Landau symbol for a bounded quotient & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:O]{p.~\pageref*{def:O}}}\\
+$I$, $C_1$ & interval about $\theta_0$, and the minimum of the sine on it & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:I]{p.~\pageref*{def:I}}}\\
+$C$ & constant of the kernel bound & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & (\ref*{eq:kernel}), \mbox{\hyperref[eq:kernel]{p.~\pageref*{eq:kernel}}}\\
+$P$, $Q$, $S_0$ & values of $|\psi_p|^2$, $|1+\psi_p|^2$ and $\int c_ar_a\,dm$ at the boundary point & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:PQ]{p.~\pageref*{def:PQ}}}\\
+$o$ & Landau symbol for a quotient that tends to zero & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:o]{p.~\pageref*{def:o}}}\\
+$x$ (end points) & the real point $e^{-\ell}$ or $-e^{-\ell}$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:xell]{p.~\pageref*{def:xell}}}\\
+$\hat r_a$ & value of $S_{\mu_a}/c_a$ at that real point & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & (\ref*{eq:real}), \mbox{\hyperref[eq:real]{p.~\pageref*{eq:real}}}\\
+$\mu^{\boxtimes p}$ & free power of a law, for real $p\ge1$ & \mbox{\hyperref[sec:flow]{\ref*{sec:flow}}} & \mbox{\hyperref[def:power]{p.~\pageref*{def:power}}}\\
+$R$ & bound for the support of the two laws & \mbox{\hyperref[sec:additive]{\ref*{sec:additive}}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\
+$X$, $Y$ (variables) & free self-adjoint variables & \mbox{\hyperref[sec:additive]{\ref*{sec:additive}}} & \mbox{\hyperref[def:XY]{p.~\pageref*{def:XY}}}\\
+$\varepsilon$ & scale in the passage from the circle to the line & \mbox{\hyperref[sec:additive]{\ref*{sec:additive}}} & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+$e^{i\varepsilon X}$, $e^{i\varepsilon Y}$ & unitary variables with laws on the circle & \mbox{\hyperref[sec:additive]{\ref*{sec:additive}}} & \mbox{\hyperref[def:unit]{p.~\pageref*{def:unit}}}\\
+$U_\varepsilon$, $Z_\varepsilon$ & the unitary $e^{i\varepsilon X}e^{i\varepsilon Y}$ and its rescaled logarithm & \mbox{\hyperref[sec:additive]{\ref*{sec:additive}}} & \mbox{\hyperref[def:U5]{p.~\pageref*{def:U5}}}\\
+$\mu^{\boxplus p}$ & free additive convolution power of a law on $\R$, for $p>0$ & \mbox{\hyperref[sec:open]{\ref*{sec:open}}} & \mbox{\hyperref[def:addpower]{p.~\pageref*{def:addpower}}}\\
+\end{longtable}
+\endgroup
+\end{document}

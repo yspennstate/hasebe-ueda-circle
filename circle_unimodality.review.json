@@ -1,0 +1,101 @@
+{
+ "source": "94106774992fe01f97d4499c26fc25f03ebfd4fab7ec088da6951916182966f4",
+ "items": {
+  "70:\\mu_{\\pi/4}": {
+   "row": 16,
+   "reason": "Arc law at a = pi over four, an instance of the listed arc law (Figure 1)."
+  },
+  "70:\\mu_{\\pi/2}": {
+   "row": 16,
+   "reason": "Arc law at a = pi over two, an instance of the listed arc law (Figure 1)."
+  },
+  "70:\\mu_\\pi": {
+   "row": 16,
+   "reason": "Arc law at a = pi, which the listed row names as Haar measure."
+  },
+  "70:z^{-1}": {
+   "row": 12,
+   "reason": "Reciprocal of the point z of the disc (arc transform and kernel bound)."
+  },
+  "70:x^{-1}": {
+   "row": 22,
+   "reason": "Reciprocal of a real point x: the point of the disc in Section 2, the end point of the listed row for end points in Section 4."
+  },
+  "70:c^2": {
+   "row": 37,
+   "reason": "Square of the dual parameter c."
+  },
+  "70:r_a^2": {
+   "row": 35,
+   "reason": "Square of the boundary value r_a for one arc."
+  },
+  "70:x^2": {
+   "row": 41,
+   "reason": "Square of the ratio x = tan A / tan T of Section 3."
+  },
+  "70:k^2": {
+   "row": 41,
+   "reason": "Square of the ratio k = kappa/t of Section 3."
+  },
+  "70:\\beta^2": {
+   "row": 43,
+   "reason": "Square of beta = cos B."
+  },
+  "70:y^2": {
+   "row": 43,
+   "reason": "Square of the ratio y = tan T / tan A."
+  },
+  "70:u^2": {
+   "row": 40,
+   "reason": "Square of the root u."
+  },
+  "70:e^2": {
+   "row": 40,
+   "reason": "Square of the difference e = u - t, not the base of the exponential."
+  },
+  "70:d^2": {
+   "row": 47,
+   "reason": "Square of the difference d = u - beta."
+  },
+  "70:h^2": {
+   "row": 44,
+   "reason": "Square of the difference h between beta squared and t."
+  },
+  "70:u_0^2": {
+   "row": 48,
+   "reason": "Square of the threshold value u_0."
+  },
+  "70:\\rho^2": {
+   "row": 52,
+   "reason": "Square of the number rho (integral of rho_a), not the product law."
+  },
+  "70:v^2": {
+   "row": 52,
+   "reason": "Square of the number v."
+  },
+  "70:P^{-1}": {
+   "row": 74,
+   "reason": "Reciprocal of P in the boundary derivative of K."
+  },
+  "70:Q^{-1}": {
+   "row": 74,
+   "reason": "Reciprocal of Q in the boundary derivative of K."
+  },
+  "70:\\psi^{-2}": {
+   "row": 13,
+   "reason": "Inverse square of the moment transform at the real end point, in the identity for K."
+  },
+  "70:\\delta": {
+   "row": 6,
+   "reason": "Unit mass written with the point as subscript, the listed delta."
+  },
+  "70:\\mu_{\\pi/3}": {
+   "row": 16,
+   "reason": "Arc law at a = pi over three, an instance of the listed arc law."
+  },
+  "70:\\mu_{(0.9)}": {
+   "row": 53,
+   "reason": "The listed law mu_(r) at r = 0.9, used in two figures."
+  }
+ }
+}

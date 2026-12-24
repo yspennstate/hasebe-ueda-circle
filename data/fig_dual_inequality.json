@@ -1,0 +1,14 @@
+{
+ "case1_c": 1.05564,
+ "case1_least_gap_for_a_in_0.01_to_pi-0.01": 0.001223,
+ "case1_value_of_both_sides_at_pi": 0.0,
+ "case2_c": -0.57735,
+ "case2_least_gap_for_a_in_0.01_to_pi-0.01": 3.908e-05,
+ "case2_value_of_both_sides_at_pi": 0.0,
+ "case3_c": 1.09638,
+ "case3_least_gap_for_a_in_0.01_to_pi-0.01": 0.01408,
+ "case3_value_of_both_sides_at_pi": 2.1e-17,
+ "case4_c": 0.5,
+ "case4_least_gap_for_a_in_0.01_to_pi-0.01": 0.002057,
+ "case4_value_of_both_sides_at_pi": 2.7e-17
+}

@@ -1,0 +1,8 @@
+{
+ "eps0.25_largest_difference": 0.01215,
+ "eps0.5_largest_difference": 0.0278,
+ "eps0.75_largest_difference": 0.05923,
+ "limit_fourth_moment": 0.84465,
+ "limit_mass": 1.00004,
+ "limit_second_moment": 0.66675
+}
