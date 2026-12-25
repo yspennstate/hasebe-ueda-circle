@@ -1,5 +1,7 @@
 # Symmetric unimodality and free multiplicative convolution on the circle
 
+Zenodo: [doi:10.5281/zenodo.25614212](https://doi.org/10.5281/zenodo.25614212) (all versions).
+
 Paper and code for "Free multiplicative convolution preserves symmetric unimodality on the unit circle" by Yitzchak Shmalo.
 
 The paper is `circle_unimodality.pdf`. Its source is `circle_unimodality.tex`, which reads `glyphtounicode.tex` and the plots in `figures/`; run `pdflatex` on it twice.
