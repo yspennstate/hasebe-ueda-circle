@@ -4,7 +4,7 @@ Zenodo: [doi:10.5281/zenodo.25614212](https://doi.org/10.5281/zenodo.25614212) (
 
 Paper and code for "Free multiplicative convolution preserves symmetric unimodality on the unit circle" by Yitzchak Shmalo.
 
-The paper is `circle_unimodality.pdf`. Its source is `circle_unimodality.tex`, which reads `glyphtounicode.tex` and the plots in `figures/`; run `pdflatex` on it twice.
+The paper is [`circle_unimodality.pdf`](circle_unimodality.pdf). Its source is `circle_unimodality.tex`, which reads `glyphtounicode.tex` and the plots in `figures/`; run `pdflatex` on it twice.
 
 The proof in the paper does not depend on any computation. The scripts here test some of its statements in floating point and draw its pictures. They are not a proof and not interval arithmetic.
 
